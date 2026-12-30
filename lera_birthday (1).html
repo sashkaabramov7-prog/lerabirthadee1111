@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С днём рождения, Лера! 🎂</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;font-family:"Trebuchet MS",Arial,sans-serif;color:#3f444c;background:linear-gradient(135deg,#d9dce1,#eef0f3 48%,#c4c9d1);display:flex;align-items:center;justify-content:center;padding:28px 16px;transition:background .5s}
+body.night{background:linear-gradient(135deg,#17191d,#343941 55%,#20242a);color:#fff}
+#loginGate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#d9dce1,#eef0f3 48%,#c4c9d1);transition:opacity .55s,visibility .55s}
+#loginGate.hide{opacity:0;visibility:hidden;pointer-events:none}
+.login-card{width:min(440px,100%);padding:34px 25px;text-align:center;border:2px solid #fff;border-radius:28px;background:rgba(255,255,255,.9);box-shadow:0 20px 60px #59616f44;animation:pop .5s ease}
+.login-icon{font-size:3.5rem}
+.login-card h2{color:#555d68;font-size:1.8rem;margin:10px 0}
+.login-card p{color:#737b86;line-height:1.5}
+#passwordInput{width:100%;padding:15px 18px;border:2px solid #c5cad1;border-radius:14px;font-size:1.05rem;text-align:center;outline:none;background:#f7f8f9;color:#3f444c}
+#passwordInput:focus{border-color:#737b86;box-shadow:0 0 0 3px #aab1ba44}
+#loginError{min-height:24px;color:#b34f5d;font-weight:bold;margin:10px 0 0}
+.sparkle{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sparkle span{position:absolute;top:-35px;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.card{position:relative;z-index:1;width:min(760px,100%);text-align:center;padding:clamp(23px,6vw,55px);border:3px solid #fff;border-radius:34px;background:rgba(255,255,255,.84);box-shadow:0 20px 60px #59616f44;backdrop-filter:blur(8px);transition:.5s}
+.night .card{background:rgba(48,53,61,.9);border-color:#929aa5}
+.top{font-size:clamp(2rem,7vw,4rem);margin:0 0 8px;animation:bounce 2.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+h1{font-size:clamp(2.2rem,8vw,4.7rem);line-height:1.05;margin:10px 0;color:#555d68;text-shadow:3px 4px 0 #d9dde3}
+.night h1{color:#e1e4e8;text-shadow:3px 4px 0 #555d68}
+.age{display:inline-block;margin:12px 0 18px;padding:12px 25px;border-radius:999px;background:linear-gradient(90deg,#858c97,#b7bdc6);color:#fff;font-size:1.25rem;font-weight:bold}
+.message{font-size:clamp(1.05rem,3vw,1.3rem);line-height:1.75;margin:10px auto;max-width:590px}
+.wish{margin:24px auto;padding:20px;border-radius:22px;background:#edf0f3;border:2px dashed #9ba2ad;font-size:1.08rem;line-height:1.7;max-width:580px}
+.night .wish{background:#3d434c;border-color:#aab1bb}
+button{border:0;border-radius:999px;padding:13px 20px;margin:7px 4px;color:white;background:linear-gradient(90deg,#626a76,#969eaa);font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 5px 0 #4c535e;transition:.2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.06)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #4c535e}
+#extra{display:none;margin:20px auto 0;font-size:1.25rem;color:#515965;font-weight:bold}
+.night #extra{color:#e4e7eb}
+.footer{margin-top:24px;font-size:.95rem;color:#858c96}
+.night .footer{color:#c4c9d1}
+.tools{margin:18px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.navbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px auto 8px;padding:8px;border-radius:18px;background:#dfe2e6}
+.navbar button{margin:0;padding:10px 15px;font-size:.92rem;box-shadow:none;background:linear-gradient(90deg,#737b86,#aab1ba)}
+.page{display:none;animation:pageIn .55s cubic-bezier(.2,.8,.2,1)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateX(35px) scale(.98);filter:blur(4px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+.page-title{font-size:clamp(1.8rem,6vw,3rem);color:#555d68;margin:12px 0}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.tile{padding:18px 12px;border-radius:20px;background:#e8eaed;border:1px solid #c5cad1;cursor:pointer;transition:.2s}
+.tile:hover{transform:translateY(-4px);background:#d9dde2}
+.tile .emoji{font-size:2rem;display:block;margin-bottom:8px}
+.back{background:linear-gradient(90deg,#525a65,#858e9a)}
+#pageNote{font-size:1.1rem;line-height:1.7;padding:20px;background:#edf0f3;border-radius:20px;margin:20px auto}
+#magicWish{min-height:55px;margin:17px auto 0;padding:14px;border-radius:17px;background:#e5e8ec;color:#4f5864;font-weight:bold;line-height:1.5;max-width:560px}
+.night #magicWish{background:#555d68;color:#f5f6f8}
+.confetti{position:fixed;top:-15px;width:10px;height:15px;z-index:5;pointer-events:none;animation:burst 3s linear forwards}
+@keyframes burst{to{transform:translateY(110vh) rotate(900deg);opacity:0}}
+.snowflake{position:fixed;top:-30px;z-index:2;color:#fff;text-shadow:0 0 7px #8db9e8;pointer-events:none;animation:snowfall linear forwards}
+@keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:.2}}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#241638aa;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modalbox{max-width:430px;width:100%;background:#f2f3f5;color:#424850;border-radius:27px;padding:30px;text-align:center;box-shadow:0 20px 60px #0004;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.modalbox .gift{font-size:4rem}
+.modalbox h2{color:#555d68}
+@media(max-width:480px){.card{padding:24px 17px}.tools button{font-size:.92rem;padding:12px 15px}}
+</style>
+</head>
+<body>
+<div id="loginGate">
+  <div class="login-card">
+    <div class="login-icon">🔐❄️</div>
+    <h2>Секретный вход</h2>
+    <p>Чтобы открыть праздничный сайт, введи секретную фразу 💌</p>
+    <form onsubmit="return checkPassword(event)">
+      <input id="passwordInput" type="password" placeholder="Введи пароль..." autocomplete="off" aria-label="Пароль">
+      <button type="submit">Открыть сайт ✨</button>
+    </form>
+    <div id="loginError" aria-live="polite"></div>
+    <div style="font-size:1.5rem;margin-top:12px">🩶 🎂 🩶</div>
+  </div>
+</div>
+<div class="sparkle" id="sparkle"></div>
+<main class="card">
+  <div class="top">🎂 🎈 ✨</div>
+  <div style="font-size:1.05rem;color:#a17baa;font-weight:bold;letter-spacing:2px">СЕГОДНЯ ТВОЙ ОСОБЕННЫЙ ДЕНЬ</div>
+  <h1>С днём<br>рождения, Лера!</h1>
+  <div class="age">Тебе уже 9 лет! 💗</div>
+  <p class="message">Лерочка, поздравляю тебя с днём рождения! 🥳<br>Пусть этот день будет наполнен улыбками, весельем, приятными сюрпризами и самыми яркими эмоциями!</p>
+  <div class="wish">Желаю тебе крепкого здоровья, огромного счастья, верных друзей, интересных приключений и исполнения самых заветных желаний. Пусть каждый день приносит что-нибудь доброе и удивительное, а рядом всегда будут люди, которые тебя любят и поддерживают. 💕<br><strong>Оставайся такой же весёлой, доброй и замечательной!</strong></div>
+
+  <nav class="navbar" aria-label="Разделы сайта">
+    <button onclick="showPage('home')">🏠 Главная</button>
+    <button onclick="showPage('wishes')">💌 Пожелания</button>
+    <button onclick="showPage('fun')">🎮 Развлечения</button>
+    <button onclick="showPage('about')">🌟 Для Леры</button>
+  </nav>
+
+  <section class="page active" id="home">
+    <p class="message">Добро пожаловать на твой маленький праздничный сайт! Здесь тебя ждут сюрпризы, пожелания и немного волшебства. ✨</p>
+    <div class="tile-grid">
+      <div class="tile" onclick="showPage('wishes')"><span class="emoji">💌</span><strong>Открыть пожелания</strong></div>
+      <div class="tile" onclick="showPage('fun')"><span class="emoji">🎁</span><strong>Найти сюрпризы</strong></div>
+      <div class="tile" onclick="showPage('about')"><span class="emoji">🌟</span><strong>Послание Лере</strong></div>
+    </div>
+    <div class="tools">
+      <button onclick="toggleNight()" id="themeBtn">🌙 Ночной режим</button>
+      <button onclick="toggleSnow()" id="snowBtn">❄️ Снег: включён</button>
+    </div>
+  </section>
+
+  <section class="page" id="wishes">
+    <h2 class="page-title">💌 Пожелания для тебя</h2>
+    <p class="message">Пусть девятый год жизни будет невероятным: полным добрых встреч, весёлых игр и маленьких чудес!</p>
+    <div id="magicWish">Нажми на кнопку — и получи особенное пожелание! 🌟</div>
+    <button onclick="newWish()">✨ Волшебное пожелание</button>
+    <button class="back" onclick="showPage('home')">← На главную</button>
+  </section>
+
+  <section class="page" id="fun">
+    <h2 class="page-title">🎮 Праздничные развлечения</h2>
+    <p class="message">Выбирай, что хочется сделать прямо сейчас!</p>
+    <div class="tile-grid">
+      <div class="tile" onclick="openGift()"><span class="emoji">🎁</span><strong>Открыть подарок</strong></div>
+      <div class="tile" onclick="surprise()"><span class="emoji">🎉</span><strong>Запустить конфетти</strong></div>
+      <div class="tile" onclick="newWish();showPage('wishes')"><span class="emoji">🔮</span><strong>Узнать пожелание</strong></div>
+    </div>
+    <button class="back" onclick="showPage('home')">← На главную</button>
+  </section>
+
+  <section class="page" id="about">
+    <h2 class="page-title">🌟 Для самой замечательной Леры</h2>
+    <div id="pageNote">Лера, сегодня твой день! Желаю тебе много радости, смеха, добрых друзей и невероятных приключений. Пусть у тебя всё получается, а мечты становятся планами и сбываются! 🩶</div>
+    <div style="font-size:2.4rem;margin:16px">❄️ ⭐ 🎂 ⭐ ❄️</div>
+    <button class="back" onclick="showPage('home')">← На главную</button>
+  </section>
+
+  <div id="extra">УРААА! Пусть сбудутся все твои мечты! 🌈🦄🍭</div>
+  <div class="footer">С любовью и самыми тёплыми пожеланиями ❤️</div>
+</main>
+<div class="modal" id="giftModal" onclick="closeGift(event)">
+  <div class="modalbox">
+    <div class="gift">🎁</div>
+    <h2>Подарок для Леры!</h2>
+    <p>Внутри этого подарка спрятано целое море радости, обнимашек и исполнения желаний!</p>
+    <div style="font-size:2.4rem">💖🧸🍬🌈</div>
+    <button onclick="document.getElementById('giftModal').classList.remove('show')">Ура! Спасибо! 💕</button>
+  </div>
+</div>
+<script>
+function checkPassword(event){
+ event.preventDefault();
+ const input=document.getElementById('passwordInput');
+ if(input.value.trim().toLocaleLowerCase('ru-RU')==='любимая сестра'){
+  const gate=document.getElementById('loginGate');
+  gate.classList.add('hide');
+  document.getElementById('loginError').textContent='';
+  setTimeout(()=>gate.remove(),600);
+ }else{
+  document.getElementById('loginError').textContent='Неверный пароль. Попробуй ещё раз 💗';
+  input.select();
+ }
+ return false;
+}
+const sparkle=document.getElementById('sparkle');
+const icons=['✨','⭐','❄️','🌙'];
+for(let i=0;i<25;i++){
+ const s=document.createElement('span');s.textContent=icons[Math.floor(Math.random()*icons.length)];
+ s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*10)+'s';
+ s.style.animationDelay=(-Math.random()*12)+'s';s.style.fontSize=(12+Math.random()*18)+'px';sparkle.appendChild(s);
+}
+let snowOn=true;
+function makeSnow(){
+ if(!snowOn)return;
+ const f=document.createElement('div');f.className='snowflake';f.textContent=['❄','❅','❆','✧'][Math.floor(Math.random()*4)];
+ f.style.left=Math.random()*100+'vw';f.style.fontSize=(12+Math.random()*22)+'px';
+ f.style.opacity=.45+Math.random()*.55;f.style.setProperty('--drift',(Math.random()*160-80)+'px');
+ const duration=5+Math.random()*8;f.style.animationDuration=duration+'s';document.body.appendChild(f);
+ setTimeout(()=>f.remove(),duration*1000);
+}
+const snowTimer=setInterval(makeSnow,180);
+function toggleSnow(){snowOn=!snowOn;document.getElementById('snowBtn').textContent=snowOn?'❄️ Снег: включён':'❄️ Снег: выключен';if(snowOn)for(let i=0;i<18;i++)makeSnow();}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const next=document.getElementById(id);
+ if(next){next.classList.remove('active');void next.offsetWidth;next.classList.add('active');}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function surprise(){
+ document.getElementById('extra').style.display='block';
+ for(let i=0;i<100;i++){
+  const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';
+  c.style.background=['#68717d','#929aa5','#b8bec7','#505862','#d0d4da'][Math.floor(Math.random()*5)];
+  c.style.animationDuration=(2+Math.random()*2)+'s';c.style.animationDelay=Math.random()*.7+'s';
+  c.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),5000);
+ }
+}
+const wishes=['Тебя ждёт год, полный весёлых приключений! 🦄','Пусть одна большая мечта обязательно исполнится! 🌠','Сегодня твоя улыбка ярче всех звёзд! ⭐','Пусть рядом всегда будут самые добрые друзья! 🫶','Впереди много удивительных открытий и побед! 🏆','Пусть каждый день дарит повод смеяться! 🍭','Желаю тебе волшебного настроения на весь год! 🪄'];
+function newWish(){document.getElementById('magicWish').textContent=wishes[Math.floor(Math.random()*wishes.length)];}
+function openGift(){document.getElementById('giftModal').classList.add('show');surprise();}
+function closeGift(e){if(e.target.id==='giftModal')e.target.classList.remove('show');}
+function toggleNight(){document.body.classList.toggle('night');document.getElementById('themeBtn').textContent=document.body.classList.contains('night')?'☀️ Светлый режим':'🌙 Ночной режим';}
+</script>
+</body>
+</html>
